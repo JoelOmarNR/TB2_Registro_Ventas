@@ -8,7 +8,6 @@ subtotales = []
 total_ventas = 0
 ventas_mayores_100 = 0
 
-
 cantidad_ventas = int(input("Ingrese la cantidad de ventas a registrar: "))
 
 while cantidad_ventas <= 0:
@@ -48,23 +47,28 @@ for i in range(cantidad_ventas):
     else:
         print("Venta menor a S/ 100")
 
-        productos.append(producto)
-        cantidades.append(cantidad)
-        subtotales.append(subtotal)
+    productos.append(producto)
+    cantidades.append(cantidad)
+    subtotales.append(subtotal)
 
-        total_ventas = total_ventas + subtotal
+    total_ventas = total_ventas + subtotal
 
-    promedio_venta = total_ventas / cantidad_ventas
-    venta_mayor = max(subtotales)
-    posicion_mayor = subtotales.index(venta_mayor)
+promedio_venta = total_ventas / cantidad_ventas
+venta_mayor = max(subtotales)
+posicion_mayor = subtotales.index(venta_mayor)
 
-    print("\n----- REPORTE FINAL -----")
+print("\n----- REPORTE FINAL -----")
 
-    for i in range(len(productos)):
-        print(
-            "Producto:", productos[i],
-            "- Cantidad:", cantidades[i],
-            "- Subtotal: S/", f"{subtotales[i]:.2f}"
-        )
+for i in range(len(productos)):
+    print(
+        "Producto:", productos[i],
+        "- Cantidad:", cantidades[i],
+        "- Subtotal: S/", f"{subtotales[i]:.2f}"
+    )
 
-        
+print("\nCantidad de ventas registradas:", cantidad_ventas)
+print("Total vendido: S/", f"{total_ventas:.2f}")
+print("Promedio por venta: S/", f"{promedio_venta:.2f}")
+print("Venta de mayor importe:", productos[posicion_mayor])
+print("Importe de la venta mayor: S/", f"{venta_mayor:.2f}")
+print("Ventas mayores o iguales a S/ 100:", ventas_mayores_100)
