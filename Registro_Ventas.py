@@ -48,5 +48,23 @@ for i in range(cantidad_ventas):
     else:
         print("Venta menor a S/ 100")
 
+        productos.append(producto)
+        cantidades.append(cantidad)
+        subtotales.append(subtotal)
+
+        total_ventas = total_ventas + subtotal
+
+    promedio_venta = total_ventas / cantidad_ventas
+    venta_mayor = max(subtotales)
+    posicion_mayor = subtotales.index(venta_mayor)
+
+    print("\n----- REPORTE FINAL -----")
+
+    for i in range(len(productos)):
+        print(
+            "Producto:", productos[i],
+            "- Cantidad:", cantidades[i],
+            "- Subtotal: S/", f"{subtotales[i]:.2f}"
+        )
 
         
